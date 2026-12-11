@@ -263,10 +263,10 @@ describe('API Methods', () => {
         config: {},
       })
 
-      await walletApi.getBalance('me1test', 'rollup')
+      await walletApi.getBalance('me1test', 'hub')
 
       expect(httpClient.get).toHaveBeenCalledWith('/cosmos/bank/v1beta1/balances/me1test', {
-        layer: 'rollup',
+        layer: 'hub',
       })
     })
   })

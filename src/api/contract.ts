@@ -1,3 +1,4 @@
+import { assertHubLayer } from '../utils/hub-layer'
 /**
  * Contract API Methods
  * Contract related API interface methods
@@ -27,6 +28,7 @@ export class ContractApi {
   public async createStoreCode(params: StoreCodeParams, signer: OfflineSigner): Promise<string> {
     try {
       const { networkLayer = 'hub' } = params
+      assertHubLayer(networkLayer)
       const client = wasmClient({ signer, prefix: PREFIX })
 
       let wasmByteCode: Uint8Array
@@ -70,6 +72,7 @@ export class ContractApi {
   ): Promise<string> {
     try {
       const { networkLayer = 'hub' } = params
+      assertHubLayer(networkLayer)
       const [account] = await signer.getAccounts()
       const client = wasmClient({ signer, prefix: PREFIX })
       const msgBytes = toUtf8(JSON.stringify(params.initMsg))
@@ -112,6 +115,7 @@ export class ContractApi {
   ): Promise<string> {
     try {
       const { networkLayer = 'hub' } = params
+      assertHubLayer(networkLayer)
       const client = wasmClient({ signer, prefix: PREFIX })
 
       const msgBytes = toUtf8(JSON.stringify(params.msg))

@@ -1,3 +1,4 @@
+import { assertHubLayer } from '../utils/hub-layer'
 /**
  * Transaction API Methods
  * Transaction related API interface methods
@@ -29,6 +30,7 @@ export class TransactionApi {
   public async sendTransfer(params: TransferParams, signer: OfflineSigner): Promise<string> {
     try {
       const { layer = 'hub', ...data } = params
+      assertHubLayer(layer)
       const [account] = await signer.getAccounts()
       const client = bankClient({ signer, prefix: PREFIX })
       const value: any = {
@@ -49,7 +51,7 @@ export class TransactionApi {
   /**
    * Query transaction details by transaction hash
    * @param hash - Transaction hash
-   * @param layer - Layer (hub or rollapp), default is 'hub'
+   * @param layer - Hub layer, default is 'hub'
    * @returns Promise<TransactionResponse>
    */
   public async getTransaction(hash: string, layer: Layer = 'hub'): Promise<TransactionResponse> {

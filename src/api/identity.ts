@@ -1,3 +1,4 @@
+import { assertHubLayer } from '../utils/hub-layer'
 /**
  * Identity and sub-account API methods.
  */
@@ -62,6 +63,7 @@ export class IdentityApi {
     signer: OfflineSigner,
   ): Promise<string> {
     const { layer = 'hub', memo = '', creator, subAccount, subAccountPubkey } = params
+    assertHubLayer(layer)
     const client = kycClient({ signer, prefix: PREFIX, addr: '' })
     const { tx_bytes } = await client.sendMsgCreateSubAccount({
       value: { creator, subAccount, subAccountPubkey },

@@ -1,3 +1,4 @@
+import { assertHubLayer } from './hub-layer'
 /**
  * HTTP Client Utility
  * HTTP client utility class - Handles all API requests
@@ -21,7 +22,7 @@ export interface HttpRequestConfig {
   timeout?: number
   /** Base URL */
   baseURL?: string
-  /** Target layer (hub | rollup) */
+  /** Legacy Hub argument */
   layer?: Layer
   /** URL type (rest | rpc | grpc) - default rest */
   urlType?: 'rest' | 'rpc' | 'grpc'
@@ -73,7 +74,6 @@ export class HttpClient {
   private timeout: number
   private defaultHeaders: Record<string, string>
   private networkConfig?: INetwork
-  private currentLayer: Layer = 'hub'
 
   /**
    * Create HttpClient instance
@@ -124,33 +124,12 @@ export class HttpClient {
   }
 
   /**
-   * Set current layer (hub or rollup)
-   * Used to determine the base URL for requests
-   * @param layer Target layer
-   */
-  public setLayer(layer: Layer): void {
-    this.currentLayer = layer
-  }
-
-  /**
-   * Get current layer
-   * @returns Layer
-   */
-  public getLayer(): Layer {
-    return this.currentLayer
-  }
-
-  /**
    * Get base URL by layer and type
    */
   private getBaseURLByLayer(layer?: Layer, urlType: 'rest' | 'rpc' | 'grpc' = 'rest'): string {
-    // If layer parameter is provided, use it; otherwise use currentLayer
-    const targetLayer = layer || this.currentLayer
-
-    // If network config exists, get corresponding URL from network config
+    assertHubLayer(layer)
     if (this.networkConfig) {
-      const config = targetLayer === 'hub' ? this.networkConfig.hub : this.networkConfig.rollup
-
+      const config = this.networkConfig.hub
       switch (urlType) {
         case 'rpc':
           return config.rpcUrl
@@ -162,7 +141,7 @@ export class HttpClient {
       }
     }
 
-    // If no network config or layer is not hub/rollup, use default baseURL
+    // Use the explicitly supplied base URL for standalone clients
     return this.baseURL
   }
 
@@ -414,8 +393,5 @@ export function createHttpClient(
  * Create HTTP client instance with network configuration
  */
 export function createHttpClientWithNetwork(networkConfig: INetwork, timeout?: number): HttpClient {
-  const client = new HttpClient('', timeout, networkConfig)
-  // Default set to hub layer
-  client.setLayer('hub')
-  return client
+  return new HttpClient('', timeout, networkConfig)
 }

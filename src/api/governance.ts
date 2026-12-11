@@ -1,3 +1,4 @@
+import { assertHubLayer } from '../utils/hub-layer'
 /**
  * Governance API Methods
  * Governance related API interface methods
@@ -26,6 +27,7 @@ export class GovernanceApi {
   ): Promise<string> {
     try {
       const { layer = 'hub' } = params
+      assertHubLayer(layer)
       const msgValue: SoftwareUpgradeProposalMsg = {
         content: params.content,
         initialDeposit: params.initialDeposit,
@@ -60,6 +62,7 @@ export class GovernanceApi {
   public async voteProposal(params: VoteParams, signer: OfflineSigner): Promise<string> {
     try {
       const { layer = 'hub' } = params
+      assertHubLayer(layer)
       // Map vote option string to VoteOption enum
       const voteOptionMap: Record<string, number> = {
         yes: 1, // VOTE_OPTION_YES

@@ -43,6 +43,19 @@ describe('API layer propagation', () => {
     } as any)
   })
 
+  it.each(['rollup', 'rollapp'])('rejects legacy target %s before signing', async (layer) => {
+    const api = new TransactionApi(httpClient)
+    await expect(api.sendTransfer({
+      fromAddress: 'me1sender',
+      toAddress: 'me1receiver',
+      amount: [{ denom: 'umec', amount: '1' }],
+      // JavaScript callers can still pass values excluded by the current TypeScript type.
+      layer: layer as 'hub',
+    }, signer)).rejects.toThrow('Unsupported network layer')
+    expect(signer.getAccounts).not.toHaveBeenCalled()
+    expect(TransactionApi.prototype.sendTransaction).not.toHaveBeenCalled()
+  })
+
   it('should pass proposal layer to transaction broadcast', async () => {
     const api = new GovernanceApi(httpClient)
 
@@ -58,14 +71,14 @@ describe('API layer propagation', () => {
             height: '100',
           },
         },
-        layer: 'rollup',
+        layer: 'hub',
       },
       signer,
     )
 
     expect(TransactionApi.prototype.sendTransaction).toHaveBeenCalledWith(
       'proposal-bytes',
-      'rollup',
+      'hub',
     )
   })
 
@@ -77,36 +90,36 @@ describe('API layer propagation', () => {
         proposalId: 1,
         voter: 'me1voter',
         option: 'yes',
-        layer: 'rollup',
+        layer: 'hub',
       },
       signer,
     )
 
     expect(TransactionApi.prototype.sendTransaction).toHaveBeenCalledWith(
       'vote-bytes',
-      'rollup',
+      'hub',
     )
   })
 
   it('should pass undelegation layer to transaction broadcast', async () => {
     const api = new StakingApi(httpClient)
 
-    await api.createUndelegation('me1delegator', { amount: '10', denom: 'umec' }, 'rollup', signer)
+    await api.createUndelegation('me1delegator', { amount: '10', denom: 'umec' }, 'hub', signer)
 
     expect(TransactionApi.prototype.sendTransaction).toHaveBeenCalledWith(
       'undelegate-bytes',
-      'rollup',
+      'hub',
     )
   })
 
   it('should pass reward claim layer to transaction broadcast', async () => {
     const api = new StakingApi(httpClient)
 
-    await api.createWithdrawDelegatorReward('me1delegator', 'rollup', signer)
+    await api.createWithdrawDelegatorReward('me1delegator', 'hub', signer)
 
     expect(TransactionApi.prototype.sendTransaction).toHaveBeenCalledWith(
       'reward-bytes',
-      'rollup',
+      'hub',
     )
   })
 })

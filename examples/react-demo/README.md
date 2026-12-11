@@ -4,7 +4,7 @@ A demo application for Meta Earth JS SDK built with React, TypeScript, and Ant D
 
 ## Highlights
 
-- **Modern UI** - Built with Ant Design 5.x components
+- **Modern UI** - Built with Ant Design 6.x components
 - **Modular Architecture** - Functional panels are organized independently
 - **Live Activity Log** - Clear, timestamped operation logs
 - **Responsive Layout** - Adapts to different screen sizes
@@ -37,16 +37,19 @@ react-demo/
 
 ## Install Dependencies
 
+Start in the repository root with pnpm installed. The demo builds the local SDK before starting the development server.
+
 ```bash
+pnpm install
 cd examples/react-demo
-npm install
+pnpm install
 ```
 
 ## Run the Demo
 
 ```bash
 # Start the development server
-npm run dev
+pnpm run dev
 
 # Open http://localhost:3000
 ```
@@ -67,7 +70,7 @@ npm run dev
 
 ### 3. Queries
 
-- **Balances**: Check balances on the HUB or Rollapp layer
+- **Balances**: Check balances on the Hub
 - **Network**: View network status and node version
 - **Transactions**: Fetch transaction details by hash
 - **Governance**: View active proposals
@@ -76,7 +79,6 @@ npm run dev
 
 - Enter the sender and recipient addresses
 - Input the amount and denom
-- Select the layer (`HUB` or `Rollapp`)
 - Add an optional memo
 - Click `Send Transfer`
 
@@ -224,22 +226,22 @@ If you want to test a new SDK capability:
 
 ```bash
 # Install dependencies
-npm install
+pnpm install
 
 # Development mode
-npm run dev
+pnpm run dev
 
 # Production build
-npm run build
+pnpm run build
 
 # Preview production build
-npm run preview
+pnpm run preview
 ```
 
 ## Tech Stack
 
-- React 18.2+
+- React 19.x
 - TypeScript 5.3+
-- Ant Design 5.12+
+- Ant Design 6.x
 - Vite 5.0+
 - Meta Earth JS SDK

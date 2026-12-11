@@ -42,4 +42,3 @@ export * from './evm-contract'
 
 // Initialize default HTTP client instance, use testnet configuration
 httpClient.setNetworkConfig(TEST_NET_CONFIG)
-httpClient.setLayer('hub')

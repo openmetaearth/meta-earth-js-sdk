@@ -38,40 +38,19 @@ export interface INetwork {
     rpcUrl: string
     grpcUrl: string
   }
-  rollup: {
-    restfulUrl: string
-    rpcUrl: string
-    grpcUrl: string
-  }
 }
 
-/**
- * // Local target server configuration example
-    const targets = {
-      '/hub': 'http://118.175.0.230:1317',
-      '/hub-rpc': 'http://118.175.0.230:26657',
-      '/hub-grpc': 'http://118.175.0.230:9090',
-      '/rollup': 'http://118.175.0.230:3317',
-      '/rollup-rpc': 'http://118.175.0.230:46657',
-      '/rollup-grpc': 'http://118.175.0.230:9090',
-    }
- */
 /**
  * Testnet Configuration
  */
 export const TEST_NET_CONFIG: INetwork = {
   name: 'TestNet',
-  evmRpcUrl: `http://118.175.0.249:8545`,
+  evmRpcUrl: `https://beta-hub-8545.explorer-testnet.me`,
   evmChainId: 400,
   hub: {
-    restfulUrl: `http://118.175.0.249:1317`,
-    rpcUrl: `http://118.175.0.249:26657`,
-    grpcUrl: `http://118.175.0.249:9090`,
-  },
-  rollup: {
-    restfulUrl: `http://118.175.0.249:3317`,
-    rpcUrl: `http://118.175.0.249:46657`,
-    grpcUrl: `http://118.175.0.249:9290`,
+    restfulUrl: `https://beta-hub-1317.explorer-testnet.me`,
+    rpcUrl: `https://beta-hub-26657.explorer-testnet.me`,
+    grpcUrl: `https://beta-da-9090.explorer-testnet.me:9090`,
   },
 }
 
@@ -80,15 +59,12 @@ export const TEST_NET_CONFIG: INetwork = {
  */
 export const MAIN_NET_CONFIG: INetwork = {
   name: 'MainNet',
+  evmRpcUrl: `https://hub-json-rpc.me-network.me`,
+  evmChainId: 2404,
   hub: {
-    restfulUrl: `http://118.175.0.247:11317`,
-    rpcUrl: `http://118.175.0.247:16657`,
-    grpcUrl: `http://118.175.0.247:19090`,
-  },
-  rollup: {
-    restfulUrl: `http://118.175.0.247:23013`,
-    rpcUrl: `http://118.175.0.247:23011`,
-    grpcUrl: `http://118.175.0.247:23012`,
+    restfulUrl: `https://hub-api.me-network.me`,
+    rpcUrl: `https://hub-rpc.me-network.me`,
+    grpcUrl: `https://hub-grpc.me-network.me`,
   },
 }
 /**

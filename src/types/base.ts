@@ -10,7 +10,7 @@ export type Network = 'testnet' | 'mainnet'
 /**
  * Layer type
  */
-export type Layer = 'hub' | 'rollup'
+export type Layer = 'hub'
 
 /**
  * Contract layer type

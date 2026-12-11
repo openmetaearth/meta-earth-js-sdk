@@ -35,7 +35,7 @@ export class TransactionService {
   }
 
   /**
-   * Transfer (HUB layer or Rollup layer)
+   * Transfer (Hub)
    * @param params - Transfer parameters (fromAddress, toAddress, amount, denom, layer)
    * @returns Promise<string> Transaction hash
    * @throws Error if required parameters are missing
@@ -67,9 +67,9 @@ export class TransactionService {
   }
 
   /**
-   * Query transaction details by transaction hash (HUB layer or Rollup layer)
+   * Query transaction details by transaction hash (Hub)
    * @param hash - Transaction hash
-   * @param layer - Layer (hub or rollup), default is 'hub'
+   * @param layer - Hub layer, default is 'hub'
    * @returns Promise<TransactionResponse> Transaction details
    */
   public async getTransaction(hash: string, layer: Layer = 'hub'): Promise<TransactionResponse> {
