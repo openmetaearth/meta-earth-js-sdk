@@ -1,7 +1,12 @@
 import { describe, expect, it } from 'vitest'
 import { MetaEarthSDK } from '../src/sdk'
+import { version } from '../package.json'
 
 describe('MetaEarthSDK', () => {
+  it('reports the package version', () => {
+    expect(new MetaEarthSDK().getVersion()).toBe(version)
+  })
+
   it('exposes the identity service', () => {
     const sdk = new MetaEarthSDK()
 

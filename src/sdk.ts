@@ -1,3 +1,4 @@
+import { version as SDK_VERSION } from '../package.json'
 import { assertHubLayer } from './utils/hub-layer'
 import type { SDKConfig, SDKOptions, Environment, Network } from './types'
 import { Logger } from './utils/logger'
@@ -20,8 +21,6 @@ const DEFAULT_CONFIG: SDKConfig = {
   network: 'testnet',
   layer: 'hub',
 }
-
-const SDK_VERSION = '1.0.0'
 
 /**
  * Meta Earth JS SDK Main Class
