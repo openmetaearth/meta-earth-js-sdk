@@ -51,13 +51,13 @@ describe('Identity API and service', () => {
     } as any)
     const api = new IdentityApi(httpClient)
 
-    const result = await api.getMeIdByAddress(creator, 'rollup')
+    const result = await api.getMeIdByAddress(creator, 'hub')
 
     expect(result.hasMeId).toBe(true)
     expect(result.info?.subAccount).toBe(subAccount)
     expect(httpClient.get).toHaveBeenCalledWith('/metaearth/did/did', {
       params: { address: creator },
-      layer: 'rollup',
+      layer: 'hub',
     })
   })
 
@@ -102,7 +102,7 @@ describe('Identity API and service', () => {
         creator,
         subAccount,
         subAccountPubkey: 'pubkey-json',
-        layer: 'rollup',
+        layer: 'hub',
       },
       signer,
     )
@@ -115,7 +115,7 @@ describe('Identity API and service', () => {
     })
     expect(TransactionApi.prototype.sendTransaction).toHaveBeenCalledWith(
       'sub-account-bytes',
-      'rollup',
+      'hub',
     )
   })
 

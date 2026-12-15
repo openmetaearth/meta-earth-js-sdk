@@ -1,3 +1,5 @@
+import { version as SDK_VERSION } from '../package.json'
+import { assertHubLayer } from './utils/hub-layer'
 import type { SDKConfig, SDKOptions, Environment, Network } from './types'
 import { Logger } from './utils/logger'
 import { detectEnvironment } from './utils/environment'
@@ -19,8 +21,6 @@ const DEFAULT_CONFIG: SDKConfig = {
   network: 'testnet',
   layer: 'hub',
 }
-
-const SDK_VERSION = '1.0.0'
 
 /**
  * Meta Earth JS SDK Main Class
@@ -67,13 +67,12 @@ export class MetaEarthSDK {
 
     // Initialize HTTP client
     this.httpClient = createHttpClientWithNetwork(this.networkConfig, this.config.timeout)
-    this.httpClient.setLayer(this.config.layer || 'hub')
+    assertHubLayer(this.config.layer)
 
     this.logger.info('SDK initialized with network config:', {
       network: this.currentNetwork,
       layer: this.config.layer,
       hubUrl: this.networkConfig.hub.restfulUrl,
-      rollupUrl: this.networkConfig.rollup.restfulUrl,
     })
 
     // Initialize Services
@@ -178,6 +177,7 @@ export class MetaEarthSDK {
    * @param config Partial configuration object
    */
   public setConfig(config: Partial<SDKConfig>): void {
+    assertHubLayer(config.layer)
     const oldNetwork = this.currentNetwork
     this.config = { ...this.config, ...config }
 
@@ -189,13 +189,7 @@ export class MetaEarthSDK {
       this.logger.info('Network changed, updated HTTP client base URLs:', {
         network: this.currentNetwork,
         hubUrl: this.networkConfig.hub.restfulUrl,
-        rollupUrl: this.networkConfig.rollup.restfulUrl,
       })
-    }
-
-    // If layer changes, update HTTP client
-    if (config.layer) {
-      this.httpClient.setLayer(config.layer)
     }
 
     // If timeout changes, update HTTP client
@@ -260,7 +254,6 @@ export class MetaEarthSDK {
       this.logger.info('Network set successfully', {
         network,
         hubUrl: this.networkConfig.hub.restfulUrl,
-        rollupUrl: this.networkConfig.rollup.restfulUrl,
       })
     } catch (error: any) {
       this.logger.error('Failed to set network:', error)

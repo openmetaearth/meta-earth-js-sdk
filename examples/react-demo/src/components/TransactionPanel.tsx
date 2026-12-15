@@ -1,6 +1,6 @@
-import React, { useState } from 'react'
-import { Card, Space, Button, Form, Input, Select, message } from 'antd'
-import type { MetaEarthSDK, Layer } from 'meta-earth-js-sdk'
+import React from 'react'
+import { Card, Space, Button, Form, Input, message } from 'antd'
+import type { MetaEarthSDK } from 'meta-earth-js-sdk'
 
 interface TransactionPanelProps {
   sdk: MetaEarthSDK
@@ -14,7 +14,6 @@ export const TransactionPanel: React.FC<TransactionPanelProps> = ({
   addLog,
 }) => {
   const [form] = Form.useForm()
-  const [layer, setLayer] = useState<Layer>('hub')
 
   const handleTransfer = async () => {
     if (!isInitialized) {
@@ -29,13 +28,11 @@ export const TransactionPanel: React.FC<TransactionPanelProps> = ({
       addLog(`  From: ${values.fromAddress}`)
       addLog(`  To: ${values.toAddress}`)
       addLog(`  Amount: ${values.amount} ${denom}`)
-      addLog(`  Layer: ${layer}`)
 
       const result = await sdk.transaction.transfer({
         fromAddress: values.fromAddress,
         toAddress: values.toAddress,
         amount: [{ amount: values.amount, denom }],
-        layer,
         memo: values.memo,
       })
 
@@ -59,7 +56,6 @@ export const TransactionPanel: React.FC<TransactionPanelProps> = ({
           amount: '1000',
           denom: 'umec',
           memo: '',
-          layer: 'hub',
         }}
       >
         <Space.Compact style={{ width: '100%' }}>
@@ -90,12 +86,6 @@ export const TransactionPanel: React.FC<TransactionPanelProps> = ({
           </Form.Item>
           <Form.Item name="denom" label="Token Denom" rules={[{ required: true }]}>
             <Input placeholder="uatom" style={{ width: 120 }} />
-          </Form.Item>
-          <Form.Item label="Layer">
-            <Select value={layer} onChange={setLayer} style={{ width: 120 }}>
-              <Select.Option value="hub">HUB Layer</Select.Option>
-              <Select.Option value="rollapp">Rollapp Layer</Select.Option>
-            </Select>
           </Form.Item>
         </Space.Compact>
 

@@ -1,4 +1,3 @@
-import { MsgSubmitProposal } from './me-client-ts/cosmos.gov.v1beta1/module'
 import type { BigNumberish, BlockTag, BytesLike, InterfaceAbi, TransactionReceipt } from 'ethers'
 
 /**
@@ -9,7 +8,7 @@ export type Network = 'testnet' | 'mainnet'
 /**
  * Layer Type
  */
-export type Layer = 'hub' | 'rollup'
+export type Layer = 'hub'
 
 /**
  * Contract Layer Type
@@ -213,10 +212,8 @@ export interface SoftwareUpgradeProposalParams {
   }
 }
 
-// Override content type for SoftwareUpgradeProposal
-export interface SoftwareUpgradeProposalMsg extends Omit<MsgSubmitProposal, 'content'> {
-  content: SoftwareUpgradeProposalParams
-}
+/** Only the proposal payload is serialized. Memo and routing options belong to the transaction. */
+export type SoftwareUpgradeProposalMsg = Pick<ProposalParams, 'content' | 'initialDeposit' | 'proposer'>
 
 /**
  * Vote Parameters

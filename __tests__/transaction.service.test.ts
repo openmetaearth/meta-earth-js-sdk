@@ -85,14 +85,14 @@ describe('TransactionService', () => {
         fromAddress: 'me1sender',
         toAddress: 'me1receiver',
         amount: [{ amount: '100', denom: 'umec' }],
-        layer: 'rollup',
+        layer: 'hub',
       })
 
       expect(mockHttpClient.post).toHaveBeenCalledWith(
         expect.any(String),
         expect.any(Object),
         expect.objectContaining({
-          layer: 'rollup',
+          layer: 'hub',
         }),
       )
     })
@@ -113,11 +113,11 @@ describe('TransactionService', () => {
     })
 
     it('should allow optional layer parameter', async () => {
-      await service.getTransaction('0x123', 'rollup')
+      await service.getTransaction('0x123', 'hub')
       expect(mockHttpClient.get).toHaveBeenCalledWith(
         expect.any(String),
         expect.objectContaining({
-          layer: 'rollup',
+          layer: 'hub',
         }),
       )
     })

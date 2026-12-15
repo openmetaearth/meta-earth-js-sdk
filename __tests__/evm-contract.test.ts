@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { Contract, ContractFactory, JsonRpcProvider } from 'ethers'
 import { EvmContractApi } from '../src/api/evm-contract'
-import { TEST_NET_CONFIG } from '../src/config/define'
+import { MAIN_NET_CONFIG, TEST_NET_CONFIG } from '../src/config/define'
 import { ContractService } from '../src/modules/contract/service'
 
 const contractAddress = '0x1111111111111111111111111111111111111111'
@@ -13,19 +13,16 @@ describe('EVM contract runtime', () => {
 
   it('uses the public testnet endpoints and EVM chain ID by default', () => {
     expect(TEST_NET_CONFIG).toMatchObject({
-      evmRpcUrl: 'http://118.175.0.249:8545',
+      evmRpcUrl: 'https://beta-hub-8545.explorer-testnet.me',
       evmChainId: 400,
       hub: {
-        restfulUrl: 'http://118.175.0.249:1317',
-        rpcUrl: 'http://118.175.0.249:26657',
-        grpcUrl: 'http://118.175.0.249:9090',
-      },
-      rollup: {
-        restfulUrl: 'http://118.175.0.249:3317',
-        rpcUrl: 'http://118.175.0.249:46657',
-        grpcUrl: 'http://118.175.0.249:9290',
+        restfulUrl: 'https://beta-hub-1317.explorer-testnet.me',
+        rpcUrl: 'https://beta-hub-26657.explorer-testnet.me',
+        grpcUrl: 'https://beta-da-9090.explorer-testnet.me:9090',
       },
     })
+    expect(TEST_NET_CONFIG).not.toHaveProperty('rollup')
+    expect(MAIN_NET_CONFIG).not.toHaveProperty('rollup')
   })
 
   it('validates the configured EVM chain ID', async () => {

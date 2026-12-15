@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
-import { Card, Space, Button, Input, Select, message, Tabs, Form } from 'antd'
-import type { MetaEarthSDK, Layer } from 'meta-earth-js-sdk'
+import { Card, Space, Button, Input, message, Tabs, Form } from 'antd'
+import type { MetaEarthSDK } from 'meta-earth-js-sdk'
 
 interface QueryPanelProps {
   sdk: MetaEarthSDK
@@ -11,7 +11,6 @@ interface QueryPanelProps {
 export const QueryPanel: React.FC<QueryPanelProps> = ({ sdk, isInitialized, addLog }) => {
   const [balanceForm] = Form.useForm()
   const [txHash, setTxHash] = useState('')
-  const [layer, setLayer] = useState<Layer>('hub')
 
   const handleGetBalance = async () => {
     if (!isInitialized) {
@@ -21,18 +20,11 @@ export const QueryPanel: React.FC<QueryPanelProps> = ({ sdk, isInitialized, addL
 
     try {
       const values = await balanceForm.validateFields()
-      addLog(`Checking balance for ${values.address} (${layer})`)
+      addLog(`Checking balance for ${values.address}`)
 
       try {
-        const balances = await sdk.wallet.getBalance(values.address, layer)
-        // umec => hub
-        // rollapp uses the first balance entry directly
-        let balance = null
-        if (layer === 'hub') {
-          balance = balances.find((b) => b.denom === 'umec') || { amount: '0', denom: 'umec' }
-        } else {
-          balance = balances[0]
-        }
+        const balances = await sdk.wallet.getBalance(values.address)
+        const balance = balances.find((b) => b.denom === 'umec') || { amount: '0', denom: 'umec' }
         addLog(`Balance query successful: ${balance.amount} ${balance.denom}`)
         message.success(`Query successful: ${balance.amount} ${balance.denom}`)
       } catch (error: any) {
@@ -51,8 +43,8 @@ export const QueryPanel: React.FC<QueryPanelProps> = ({ sdk, isInitialized, addL
     }
 
     try {
-      addLog(`Loading network status (${layer})...`)
-      const status = await sdk.wallet.getNetworkStatus(layer)
+      addLog(`Loading network status...`)
+      const status = await sdk.wallet.getNetworkStatus()
       const network = status.result.node_info.network
       const latestBlockHeight = status.result.sync_info.latest_block_height
 
@@ -72,8 +64,8 @@ export const QueryPanel: React.FC<QueryPanelProps> = ({ sdk, isInitialized, addL
     }
 
     try {
-      addLog(`Loading node version (${layer})...`)
-      const version = await sdk.wallet.getNodeVersion(layer)
+      addLog(`Loading node version...`)
+      const version = await sdk.wallet.getNodeVersion()
       const nodeVersion = version.result.response.version
 
       addLog(`Node version: ${nodeVersion}`)
@@ -96,8 +88,8 @@ export const QueryPanel: React.FC<QueryPanelProps> = ({ sdk, isInitialized, addL
     }
 
     try {
-      addLog(`Fetching transaction details: ${txHash} (${layer})...`)
-      const tx = await sdk.transaction.getTransaction(txHash, layer)
+      addLog(`Fetching transaction details: ${txHash}...`)
+      const tx = await sdk.transaction.getTransaction(txHash)
       addLog(`Transaction details: ${JSON.stringify(tx, null, 2)}`)
       message.success('Transaction loaded successfully')
     } catch (error: any) {
@@ -118,16 +110,10 @@ export const QueryPanel: React.FC<QueryPanelProps> = ({ sdk, isInitialized, addL
                 <Form
                   form={balanceForm}
                   layout="inline"
-                  initialValues={{ address: '', layer: 'hub' }}
+                  initialValues={{ address: '' }}
                 >
                   <Form.Item name="address" rules={[{ required: true }]}>
                     <Input placeholder="Enter an address" style={{ width: 400 }} />
-                  </Form.Item>
-                  <Form.Item>
-                    <Select value={layer} onChange={setLayer} style={{ width: 120 }}>
-                      <Select.Option value="hub">HUB Layer</Select.Option>
-                      <Select.Option value="rollapp">Rollapp Layer</Select.Option>
-                    </Select>
                   </Form.Item>
                   <Form.Item>
                     <Button type="primary" onClick={handleGetBalance}>
@@ -143,10 +129,6 @@ export const QueryPanel: React.FC<QueryPanelProps> = ({ sdk, isInitialized, addL
             label: 'Network',
             children: (
               <Space>
-                <Select value={layer} onChange={setLayer} style={{ width: 120 }}>
-                  <Select.Option value="hub">HUB Layer</Select.Option>
-                  <Select.Option value="rollapp">Rollapp Layer</Select.Option>
-                </Select>
                 <Button type="primary" onClick={handleGetNetworkId}>
                   View Network Status
                 </Button>
@@ -165,10 +147,6 @@ export const QueryPanel: React.FC<QueryPanelProps> = ({ sdk, isInitialized, addL
                   onChange={(e) => setTxHash(e.target.value)}
                   style={{ width: '60%' }}
                 />
-                <Select value={layer} onChange={setLayer} style={{ width: 120 }}>
-                  <Select.Option value="hub">HUB Layer</Select.Option>
-                  <Select.Option value="rollapp">Rollapp Layer</Select.Option>
-                </Select>
                 <Button type="primary" onClick={handleGetTransaction}>
                   View Transaction
                 </Button>

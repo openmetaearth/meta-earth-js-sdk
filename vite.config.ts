@@ -29,6 +29,8 @@ export default defineConfig({
   plugins: [
     dts({
       insertTypesEntry: true,
+      // Internal signing helpers reference generated protocol types outside the public SDK.
+      exclude: ['src/me-client-ts/**', 'src/me-client-utils/**', 'src/cosmos/**'],
     }),
     nodePolyfills({
       // Enable all node built-in polyfills

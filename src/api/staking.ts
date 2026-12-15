@@ -1,3 +1,4 @@
+import { assertHubLayer } from '../utils/hub-layer'
 /**
  * Staking API Methods
  * Staking related API interface methods
@@ -115,6 +116,7 @@ export class StakingApi {
   ): Promise<string> {
     try {
       const { layer = 'hub', amount } = params
+      assertHubLayer(layer)
       const [account] = await signer.getAccounts()
       const client = stakingClient({ signer, prefix: PREFIX })
 
@@ -150,6 +152,7 @@ export class StakingApi {
     signer: OfflineSigner,
   ): Promise<string> {
     try {
+      assertHubLayer(layer)
       const client = stakingClient({ signer, prefix: PREFIX })
 
       const value: any = {
@@ -177,6 +180,7 @@ export class StakingApi {
     signer: OfflineSigner,
   ): Promise<string> {
     try {
+      assertHubLayer(layer)
       const client = wstakingClient({ signer, prefix: PREFIX })
 
       const value: any = {
